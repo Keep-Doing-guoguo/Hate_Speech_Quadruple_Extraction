@@ -1,6 +1,4 @@
-好问题 👍 你这里看到的 accelerate 和 deepspeed 文件夹，其实代表了两套不同的 分布式/显存优化方案。我给你总结下区别和联系：
 
-⸻
 
 🚀 Hugging Face Accelerate
 
@@ -15,11 +13,13 @@
 	•	对超大模型（几十 B 参数）显存优化不如 Deepspeed 灵活。
 
 👉 配置文件：
+
 fsdp_config.yaml → 定义 FSDP 策略（如 full_shard，shard_grad_op，是否 offload 到 CPU）。
 
-⸻
+
 
 ⚡ DeepSpeed
+
 	•	定位：微软开发，专门优化 超大模型训练。
 	•	核心技术：
 	•	ZeRO (Zero Redundancy Optimizer) → 分阶段切分参数/梯度/优化器，显存需求降低到原来的 1/n。
@@ -33,26 +33,29 @@ fsdp_config.yaml → 定义 FSDP 策略（如 full_shard，shard_grad_op，是�
 	•	学习成本高。
 
 👉 配置文件：
+
 	•	ds_z0_config.json → 普通 DDP，无优化。
 	•	ds_z2_config.json → ZeRO stage 2（优化器+梯度分片）。
 	•	ds_z3_config.json → ZeRO stage 3（参数+优化器+梯度全分片）。
 	•	*_offload_config.json → 把部分权重/优化器 offload 到 CPU/NVMe，更省显存。
 
-⸻
+
 
 📊 对比总结
 
-特性	Accelerate (FSDP)	DeepSpeed (ZeRO)
-易用性	⭐⭐⭐⭐⭐	⭐⭐
-显存优化	⭐⭐⭐	⭐⭐⭐⭐⭐
-配置复杂度	低	高
-适用规模	小/中模型 (≤30B)	大/超大模型 (≥30B)
-Offload 支持	有 (CPU)	更强 (CPU/NVMe)
-HuggingFace 集成	原生支持	需配置 JSON
+| 特性 | Accelerate (FSDP) | DeepSpeed (ZeRO) |
+|------|--------------------|------------------|
+| 易用性 | ⭐⭐⭐⭐⭐ | ⭐⭐ |
+| 显存优化 | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| 配置复杂度 | 低 | 高 |
+| 适用规模 | 小/中模型 (≤30B) | 大/超大模型 (≥30B) |
+| Offload 支持 | 有 (CPU) | 更强 (CPU/NVMe) |
+| HuggingFace 集成 | 原生支持 | 需配置 JSON |
 
 
-⸻
+
 
 ✅ 简单理解：
+
 	•	Accelerate = 简单易用，训练 7B/13B/30B 足够。
 	•	DeepSpeed = 复杂但强大，可以让你在几张 32GB V100 上跑 32B~70B 模型。

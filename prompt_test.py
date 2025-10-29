@@ -9,7 +9,7 @@
 #!/usr/bin/env python
 # coding=utf-8
 """
-读取 data.json -> 调用 SiliconFlow API -> 将提取的四元组逐行写入 predictions.txt
+读取 data.json -> 调用 SiliconFlow API -> 将提取的四元组逐行写入 predictions-deepseek-v3的结果.txt
 """
 
 import json
@@ -19,11 +19,11 @@ from typing import List, Dict
 
 # ================== 固定配置 ==================
 API_URL = "https://api.siliconflow.cn/v1/chat/completions"
-API_KEY = "sk-ruourlqqajhathtbsgmywvanbywoikkwkyhczzqemhkrxcuu"   # 🔑 替换成你的真实 token
-MODEL_NAME = "deepseek-ai/DeepSeek-V3"
+API_KEY = "sk-"   # 🔑 替换成你的真实 token
+MODEL_NAME = "Qwen/Qwen3-VL-235B-A22B-Instruct"
 
-INPUT_JSON = "/Volumes/PSSD/sources/03细粒度中文仇恨识别评测/test1.json"
-OUTPUT_TXT = "predictions.txt"
+INPUT_JSON = "/Volumes/PSSD/NetThink/pythonProject/GITHUB/Hate_Speech_Quadruple_Extraction/data/test1.json"
+OUTPUT_TXT = "predictions-Qwen3-VL-235B的结果.txt"
 
 # ================== 强约束提示词 ==================
 SYSTEM_INSTRUCTION = (

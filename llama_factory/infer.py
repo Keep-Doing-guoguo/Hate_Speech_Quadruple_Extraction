@@ -4,7 +4,7 @@
 """
 @author: zgw
 @date: 2025/9/24 14:13
-@source from: 
+@source from: 该文件是调用微调好后的qwen2.5-32b模型来进行推理的。
 """
 #!/usr/bin/env python
 # coding=utf-8
@@ -15,7 +15,7 @@ from openai import OpenAI
 def model(prompt: str) -> str:
     client = OpenAI(api_key="0", base_url="http://127.0.0.1:8000/v1")
     messages = [{"role": "user", "content": f"{prompt}"}]
-    result = client.chat.completions.create(messages=messages, model="Qwen-7B-Chat")
+    result = client.chat.completions.create(messages=messages, model="Qwen-32B-Chat")
     return result.choices[0].message.content
 
 

@@ -4,7 +4,7 @@
 """
 @author: zgw
 @date: 2025/9/24 10:25
-@source from: 
+@source from: 这个就是finetune.py文件的结果测试。
 """
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-

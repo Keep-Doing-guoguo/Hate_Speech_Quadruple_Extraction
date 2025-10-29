@@ -4,7 +4,7 @@
 """
 @author: zgw
 @date: 2025/9/24 10:24
-@source from: 
+@source from: 这个是自己写的微调大模型的代码，仅使用0.5b来进行测试；
 """
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-

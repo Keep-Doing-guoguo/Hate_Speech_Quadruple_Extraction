@@ -1,6 +1,6 @@
 # Hate_Speech_Quadruple_Extraction
 Hate_Speech_Quadruple_Extraction
-
+https://tianchi.aliyun.com/competition/entrance/532298
 
 ### 1.📌 任务目标
 
@@ -12,10 +12,18 @@ Hate_Speech_Quadruple_Extraction
 Target | Argument | Targeted Group | Hateful
 ```
 
-	•	Target（评论对象）：评论针对的对象，可以是人或群体。如果没有具体对象，就填 NULL。
-	•	Argument（论点）：对该对象的具体评价/攻击片段。
-	•	Targeted Group（目标群体）：指涉的群体类别（5个固定标签：地域 / 种族 / 性别 / LGBTQ / 其他）。如果不是仇恨言论，则标注为 non-hate。
-	•	Hateful（是否仇恨）：二分类，hate 或 non-hate。
+	•	Target（评论对象）：
+
+            评论针对的对象，可以是人或群体。如果没有具体对象，就填 NULL。
+	•	Argument（论点）：
+
+            对该对象的具体评价/攻击片段。
+	•	Targeted Group（目标群体）：
+                                    Racism / Sexism / LGBTQ / Region / Other 五类之一，表示
+            指涉的群体类别（5个固定标签：地域 / 种族 / 性别 / LGBTQ / 其他）。如果不是仇恨言论，则标注为 non-hate。
+	•	Hateful（是否仇恨）：
+
+            二分类，hate 或 non-hate。
 
 ⚠️ 注意：一条文本可能对应多个四元组，用 [SEP] 分隔；结尾用 [END]。
 
@@ -26,6 +34,7 @@ Target | Argument | Targeted Group | Hateful
 	•	仇恨四元组：5949
 	•	非仇恨四元组：3456
 	•	每条文本可能有多个四元组
+
 📖 示例
 
 输入：
@@ -61,8 +70,6 @@ F1-score（精确率 P 和召回率 R 结合）：
 最终得分 = (硬匹配F1 + 软匹配F1) / 2。
 
 
-
-
 ### 2.思路
 
 #### 2.1.多任务建模（序列标注 + 分类）
@@ -83,6 +90,8 @@ F1-score（精确率 P 和召回率 R 结合）：
 
 #### 2.2.大模型 + Prompt（直接生成四元组）
 
+使用deepseek-v3模型的结果为0.035左右，效果不理想。可能是提示词调整的问题；
+
 #### 2.3.大模型 + 指令微调(已经实现，准确率可以达到30%。)
 
 可以把 四元组标注数据 转换成 Instruction 格式，微调大模型
@@ -90,5 +99,8 @@ F1-score（精确率 P 和召回率 R 结合）：
 
 输入: 你可真是头蠢驴，这都做不好。
 输出: 你 | 蠢驴 | non-hate | non-hate [END]
+
+"content": "国男的包容大度一直都是这么无私，eg使劲浪，反正有老实巴交的国男兜底囧",
+"output": "eg | 使劲浪 | Sexism, Racism | hate [SEP] 老实巴交的国男 | 兜底 | Sexism | hate [END]"
 ```
 

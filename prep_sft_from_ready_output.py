@@ -139,6 +139,10 @@ if __name__ == "__main__":
     main()
 
 '''
+该文件是准备微调大模型的数据部分。
+训练数据只有：3600条
+测试数据只有：400条
+总共的数据集只有：4000条
 python prep_sft_from_ready_output.py \
   --in_train_json /Volumes/PSSD/sources/03细粒度中文仇恨识别评测/train.json \
   --out_dir ./sft_data \
